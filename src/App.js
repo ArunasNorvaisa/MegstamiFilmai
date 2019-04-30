@@ -1,11 +1,14 @@
 import React from 'react';
-import Button from './components/button'
+import LoginButton from './components/loginButton';
+import MainScreen from './components/mainScreen';
 
 function App() {
 
+  const isUserLogged = !!localStorage.getItem('access_token');
+
   return (
-    <div>
-      <Button />
+    <div className="container">
+      { isUserLogged ? <MainScreen /> : <LoginButton /> }
     </div>
   );
 }
