@@ -4,18 +4,18 @@ import MainScreen from './components/mainScreen';
 import GetRemote from './components/getRemote';
 
 function App() {
-  const [isLogged, setIsLogged] = React.useState('Loading');
+  const [appStatus, setAppStatus] = React.useState('Loading');
   const [error, setError] = React.useState('');
   React.useEffect(() => {init()}, []);
 
   function init() {
     if (!!localStorage.getItem('access_token')) {
-      setIsLogged('Main');
+      setAppStatus('Main');
     } else if (window.location.hash === "#tmdb-callback") {
-      setIsLogged('Loading');
+      setAppStatus('Loading');
       getAccountID();
     } else {
-      setIsLogged('Login');
+      setAppStatus('Login');
     }
   }
 
@@ -32,7 +32,7 @@ function App() {
       //removing hash from window.location, shamelessly copied from:
       //https://stackoverflow.com/questions/1397329/
       window.history.replaceState(null, null, ' ');
-      setIsLogged('Main');
+      setAppStatus('Main');
     }
     catch (err) { setError(err.toString()); }
   }
@@ -40,9 +40,9 @@ function App() {
   return (
     <div className="container">
       { error && <div className="error">{error}</div> }
-      {!error && isLogged === 'Main' && <MainScreen />}
-      {!error && isLogged === 'Login' && <LoginButton />}
-      {!error && isLogged === 'Loading' && <h1>Loading...</h1> }
+      {!error && appStatus === 'Main' && <MainScreen />}
+      {!error && appStatus === 'Login' && <LoginButton />}
+      {!error && appStatus === 'Loading' && <h1>Loading...</h1> }
     </div>
   );
 }
