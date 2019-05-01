@@ -2,9 +2,9 @@ import React, { useState } from 'react';
 import GetRemote from './getRemote';
 
 function LoginButton() {
-  const [error, setError] = useState(null);
+  const [error, setError] = useState('');
 
-  async function getAccountID() {
+/*   async function getAccountID() {
     if (window.location.hash === "#tmdb-callback") {
       try {
         const requestToken = localStorage.getItem('request_token');
@@ -22,7 +22,7 @@ function LoginButton() {
       }
       catch (err) { setError(err.toString()); }
     }
-  };
+  }; */
 
   async function getRequestToken() {
     try {
@@ -43,7 +43,7 @@ function LoginButton() {
     window.open('https://www.themoviedb.org/auth/access?request_token=' + requestToken, '_self');
   };
 
-  getAccountID();
+  //getAccountID();
 
   return (
     <div>
