@@ -1,12 +1,12 @@
-import React, {useState, useEffect} from 'react';
+import React from 'react';
 import LoginButton from './components/loginButton';
 import MainScreen from './components/mainScreen';
 import GetRemote from './components/getRemote';
 
 function App() {
-  const [isLogged, setIsLogged] = useState('Loading');
-  const [error, setError] = useState('');
-  useEffect(() => {init()}, []);
+  const [isLogged, setIsLogged] = React.useState('Loading');
+  const [error, setError] = React.useState('');
+  React.useEffect(() => {init()}, []);
 
   function init() {
     if (!!localStorage.getItem('access_token')) {
@@ -33,7 +33,6 @@ function App() {
       //https://stackoverflow.com/questions/1397329/
       window.history.replaceState(null, null, ' ');
       setIsLogged('Main');
-      //window.location.reload();
     }
     catch (err) { setError(err.toString()); }
   }
