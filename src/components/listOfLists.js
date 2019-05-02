@@ -1,6 +1,7 @@
 import React from "react";
 import GetRemote from "./getRemote";
 import NumericLabel from 'react-pretty-numbers';
+import { Header } from 'semantic-ui-react';
 
 function ListOfLists() {
   const [lists, setLists] = React.useState([]);
@@ -54,7 +55,7 @@ function ListOfLists() {
 
   function renderLists() {
     return <div className="lists-wrapper">
-        <h1>This user has following public lists:</h1>
+        <Header as="h1" textAlign="center">This user has following public lists:</Header>
         {lists.map(item => (
             <div
                 className="list-item"
