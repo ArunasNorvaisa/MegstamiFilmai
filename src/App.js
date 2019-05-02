@@ -1,12 +1,12 @@
 import React from 'react';
 import LoginButton from './components/loginButton';
-import MainScreen from './components/mainScreen';
+import ListOfLists from './components/listOfLists';
 import GetRemote from './components/getRemote';
 
 function App() {
   const [appStatus, setAppStatus] = React.useState('Loading');
   const [error, setError] = React.useState('');
-  React.useEffect(() => {init()}, []);
+  React.useEffect(() => { init() });
 
   function init() {
     if (!!localStorage.getItem('access_token')) {
@@ -40,7 +40,7 @@ function App() {
   return (
     <div className="container">
       { error && <div className="error">{error}</div> }
-      {!error && appStatus === 'Main' && <MainScreen />}
+      {!error && appStatus === 'Main' && <ListOfLists />}
       {!error && appStatus === 'Login' && <LoginButton />}
       {!error && appStatus === 'Loading' && <h1>Loading...</h1> }
     </div>

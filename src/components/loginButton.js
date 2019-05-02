@@ -15,17 +15,17 @@ function LoginButton() {
       return requestToken;
     }
     catch (err) { setError(err.toString()); }
-  };
+  }
 
   async function authorize() {
     const requestToken = await getRequestToken();
     localStorage.setItem('request_token', requestToken);
     window.open('https://www.themoviedb.org/auth/access?request_token=' + requestToken, '_self');
-  };
+  }
 
   return (
     <>
-      <button className="loginButton" onClick={authorize}>
+      <button className="button button-ordinary" onClick={authorize}>
         Please login
       </button>
       {error && <div className="error">{error}</div>}
