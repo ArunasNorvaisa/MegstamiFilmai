@@ -7,19 +7,22 @@ html {
 
 .container {
   width: 97vw;
-  min-height: 100%;
+  min-height: 100vh !important;
   font-family: 'Roboto', sans-serif;
+/*
   display: flex;
   flex-direction: column;
   justify-content: center;
   justify-items: center;
   align-items: center;
+*/
 }
 
 .button {
-  padding: 1rem 2rem;
-  font-size: 1.8rem;
-  border-radius: 5px;
+  padding: 1rem 2rem !important;
+  font-size: 1.8rem !important;
+  border-radius: 5px !important;
+  box-sizing: border-box  !important;
 }
 
 .button:hover {
@@ -27,20 +30,20 @@ html {
 }
 
 .button-ordinary {
-  background-color: #373737;
-  color: #f4f4f4;
+  background-color: #373737 !important;
+  color: #f4f4f4 !important;
   border: 2px #888 solid;
 }
 
 .button-ordinary:hover {
-  background-color: #e7e7e7;
-  color: #373737;
+  background-color: #e7e7e7 !important;
+  color: #373737 !important;
   border: 0.2rem solid #373737;
 }
 
 .button-main {
-  background-color: #34d93f;
-  color: #fff;
+  background-color: #34d93f !important;
+  color: #fff !important;
   border: 2px green solid;
 }
 

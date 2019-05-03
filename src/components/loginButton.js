@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import GetRemote from './getRemote';
-import { Button, Container } from 'semantic-ui-react'
+import { Button, Container, Header, Grid } from 'semantic-ui-react'
 
 function LoginButton() {
   const [error, setError] = useState('');
@@ -26,11 +26,20 @@ function LoginButton() {
 
   return (
     <Container textAlign='center'>
-      <Button animated='fade' primary  onClick={authorize}>
-        <Button.Content visible>You need to login order to use App</Button.Content>
-        <Button.Content hidden>Press here</Button.Content>
-      </Button>
-      {error && <div className="error">{error}</div>}
+      <Header as="h2">
+        {error && <div className="error">{error}</div>}
+      </Header>
+      <Grid container textAlign='center' columns={1} centered>
+        <Grid.Row>
+          <Grid.Column verticalAlign='middle'>
+            <Header as='h2'>Please login:</Header>
+            <Button animated='fade' massive primary onClick={authorize}>
+              <Button.Content visible>You need to login order to use App</Button.Content>
+              <Button.Content hidden>Press here</Button.Content>
+            </Button>
+          </Grid.Column>
+        </Grid.Row>
+      </Grid>
     </Container>
   );
 }
