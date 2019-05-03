@@ -54,104 +54,71 @@ function ListOfLists() {
   }
   
   function renderLists() {
-    console.log('lists', lists);
-    return <Container textAlign='center'>
-      <Segment>
-        <Header as="h1" textAlign="center">
-          This user has following public lists:
-        </Header>
-      </Segment>
-      {lists.map(item => (
-        <Grid
-          relaxed
-          container
-          textAlign='center'
-          columns={2}
-          centered
-          key={item.id}
-          id={item.id}
-          color='grey'
-        >
-          <Grid.Column>
-            <Grid.Row>
-              <Image
-                as='div'
-                src={`https://image.tmdb.org/t/p/w500${item.backdrop_path}`}
-                alt={item.name}
-                rounded
-                spaced
-              />
-              <Button color='green' fluid>
-                Edit this list
-              </Button>
-            </Grid.Row>
-          </Grid.Column>
-          <Grid.Column>
-            <Grid.Row>
-              {item.name}
-            </Grid.Row>
-            <Grid.Row>
-              {item.description}
-            </Grid.Row>
-            <Grid.Row>
-              Number of items: {item.number_of_items},
-              Average rating: {item.average_rating.toFixed(2)},
-              Revenue: <NumericLabel params={niceNumbersParams}>
-                {item.revenue}
-              </NumericLabel>,
-              Runtime: {niceTime(item.runtime)}
-            </Grid.Row>
-          </Grid.Column>
-        </Grid>
-      ))}
-    </Container>;
-  }
-
-  /*
-  function renderLists() {
-    return <div className="lists-wrapper">
-        <Header as="h1" textAlign="center">This user has following public lists:</Header>
+    return (
+      <Container textAlign="center">
+        <Segment>
+          <Header as="h2" textAlign="center">
+            This user has following public lists:
+          </Header>
+        </Segment>
         {lists.map(item => (
-            <div
-                className="list-item"
-                key={item.id}
-                id={item.id}
+          <Segment>
+            <Grid
+              relaxed
+              stackable
+              centered
+              columns={2}
+              divided
+              textAlign="center"
+              key={item.id}
+              id={item.id}
+              className="m-03"
             >
-                <div className="list-poster">
-                    <img
-                      src={`https://image.tmdb.org/t/p/w500${item.backdrop_path}`}
-                      alt={item.name}
-                    />
-                  <div>
-                    <button
-                      className="button button-main"
-                      style={{ width: '100%' }}
-                    >
-                      Edit this list
-                    </button>
-                  </div>
-                </div>
-                <div className="list-main">
-                   <div className="list-name">
-                       {item.name}
-                   </div>
-                    <div className="list-description">
-                       {item.description}
-                   </div>
-                    <div className="list-details">
-                       Number of items: {item.number_of_items},
-                       Average rating: {item.average_rating.toFixed(2)},
-                       Revenue: <NumericLabel params={niceNumbersParams}>
+              <Grid.Column width={4}>
+                <Grid.Row>
+                  <Image
+                    src={`https://image.tmdb.org/t/p/w1280${item.backdrop_path}`}
+                    alt={item.name}
+                    rounded
+                  />
+                </Grid.Row>
+                <Grid.Row>
+                  <Button color="green" fluid compact className="mt-06">
+                    Edit
+                  </Button>
+                </Grid.Row>
+              </Grid.Column>
+              <Grid.Column
+                width={12}
+                container
+                className="p-13"
+                verticalAlign='middle'
+                stretched
+              >
+                <Grid.Row>
+                  <Header as='h1'>{item.name}</Header>
+                </Grid.Row>
+                <Grid.Row>
+                  <Header as='h2'>{item.description}</Header>
+                </Grid.Row>
+                <Grid.Row>
+                  <Header as='h3'>
+                    Number of items: {item.number_of_items},
+                    Average rating: {item.average_rating.toFixed(2)},
+                    Revenue:
+                      <NumericLabel params={niceNumbersParams}>
                         {item.revenue}
-                        </NumericLabel>,
-                       Runtime: {niceTime(item.runtime)}
-                   </div>
-                </div>
-            </div>
+                      </NumericLabel>,
+                    Runtime: {niceTime(item.runtime)}
+                  </Header>
+                </Grid.Row>
+              </Grid.Column>
+            </Grid>
+          </Segment>
         ))}
-    </div>;
+      </Container>
+    );
   }
-  */
 
   return (
     <>

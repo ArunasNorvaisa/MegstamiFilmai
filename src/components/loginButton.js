@@ -35,7 +35,7 @@ function LoginButton() {
             <Header as='h2'>Please login:</Header>
             <Button animated='fade' massive primary onClick={authorize}>
               <Button.Content visible>You need to login order to use App</Button.Content>
-              <Button.Content hidden>Press here</Button.Content>
+              <Button.Content hidden>Click me!!!</Button.Content>
             </Button>
           </Grid.Column>
         </Grid.Row>

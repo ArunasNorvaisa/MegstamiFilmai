@@ -5,17 +5,25 @@ html {
   font-size: 62.5%;
 }
 
+body {
+  font-family: 'Faster One' !important;
+}
+
+h1 {
+  font-size: 4rem !important;
+}
+
+h2 {
+  font-size: 2.4rem !important;
+}
+
+h3 {
+  font-size: 1.6rem !important;
+}
+
 .container {
   width: 97vw;
   min-height: 100vh !important;
-  font-family: 'Roboto', sans-serif;
-/*
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  justify-items: center;
-  align-items: center;
-*/
 }
 
 .button {
@@ -104,9 +112,20 @@ html {
   font-size: 1.5rem;
 }
 
-.m-15 {
-  margin-top: 15rem;
-  padding-top: 15rem;
+.white {
+  color: #fff !important;
+}
+
+.m-03 {
+  margin: 0.3rem;
+}
+
+.mt-06 {
+  margin-top: 0.6rem !important;
+}
+
+.p-13 {
+  padding: 1.3rem;
 }
 
 @media only screen and (max-width: 600px) {
