@@ -1,12 +1,17 @@
 import React from "react";
 import GetRemote from "./getRemote";
+import ModalControlled from "./modalControlled";
 import NumericLabel from 'react-pretty-numbers';
-import { Button, Container, Header, Grid, Segment, Image } from 'semantic-ui-react'
+import { Button, Container, Header, Grid, Segment, Image } from 'semantic-ui-react';
 
 function ListOfLists() {
   const [lists, setLists] = React.useState([]);
   const [error, setError] = React.useState(null);
+  const [listName, setListName] = React.useState('');
+  const [listID, setListID] = React.useState('');
+  const [listDescription, setListDescription] = React.useState('');
   const [loaded, setLoaded] = React.useState(false);
+  const [modalOpen, setModalOpen] = React.useState(false);
 
   let listOfLists = {};
   React.useEffect(() => {
@@ -23,6 +28,7 @@ function ListOfLists() {
   
   const niceNumbersParams = {
     justification: 'L',
+    locale: 'en-US',
     currency: true,
     percentage: false,
     precision: 1,
@@ -31,6 +37,21 @@ function ListOfLists() {
     title: true
   };
   
+  function handleNameChange({target}) {
+    setListName(target.value);
+  }
+  
+  function handleDescriptionChange({target}) {
+    setListDescription(target.value);
+  }
+  
+  function handleEditButton(e, index) {
+    setModalOpen(true);
+    setListID(lists[index].id);
+    setListName(lists[index].name);
+    setListDescription(lists[index].description);
+  }
+  
   function niceTime(minutes) {
     const hours = ~~(minutes / 60);
     minutes = minutes % 60;
@@ -38,6 +59,14 @@ function ListOfLists() {
       minutes = '0' + minutes;
     }
     return `${hours}h:${minutes}m`;
+  }
+  
+  function handleModalOpen() {
+    setModalOpen(true);
+  }
+
+  function handleModalClose() {
+    setModalOpen(false);
   }
 
   async function getLists() {
@@ -61,8 +90,8 @@ function ListOfLists() {
             This user has following public lists:
           </Header>
         </Segment>
-        {lists.map(item => (
-          <Segment>
+        {lists.map((item, index)=> (
+          <Segment key={item.id}>
             <Grid
               relaxed
               stackable
@@ -83,14 +112,19 @@ function ListOfLists() {
                   />
                 </Grid.Row>
                 <Grid.Row>
-                  <Button color="green" fluid compact className="mt-06">
+                  <Button
+                    color="green"
+                    fluid
+                    compact
+                    className="mt-06"
+                    onClick={e => handleEditButton(e, index)}
+                  >
                     Edit
                   </Button>
                 </Grid.Row>
               </Grid.Column>
               <Grid.Column
                 width={12}
-                container
                 className="p-13"
                 verticalAlign='middle'
                 stretched
@@ -124,6 +158,7 @@ function ListOfLists() {
     <>
       {error && <div className="error">{error}</div>}
       {!error && loaded && renderLists()}
+      {!error && modalOpen && <ModalControlled open={modalOpen} listName={listName} listDescription={listDescription} handleOpen={handleModalOpen} handleClose={handleModalClose} onNameChange={handleNameChange} onDescriptionChange={handleDescriptionChange}/>}
     </>
   );
 }
