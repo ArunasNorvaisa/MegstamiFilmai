@@ -1,0 +1,62 @@
+{
+   "5EdUoB7YUY9zZV+2DkgVXgho8WUvp+D+6KpeUOhNQIM=": {
+      "expiry": 1588509855.660637,
+      "mode": "force-https",
+      "sts_include_subdomains": false,
+      "sts_observed": 1556973855.660639
+   },
+   "8/RrMmQlCD2Gsp14wUCE1P8r7B2C5+yE0+g79IPyRsc=": {
+      "expiry": 1588509855.638621,
+      "mode": "force-https",
+      "sts_include_subdomains": false,
+      "sts_observed": 1556973855.638627
+   },
+   "K/cFqo8o8eE1BEA8FtjrBvrzpwVqHg0oe216LcUkDeE=": {
+      "expiry": 1588509903.943495,
+      "mode": "force-https",
+      "sts_include_subdomains": true,
+      "sts_observed": 1556973903.9435
+   },
+   "LAZkYS46RVRcFiZAzmUJrz6TJHBd4nwE6VxPWfPLYHs=": {
+      "expiry": 1567860290.381868,
+      "mode": "force-https",
+      "sts_include_subdomains": true,
+      "sts_observed": 1556973890.381876
+   },
+   "RmENixv6pTpSpsZ8JZjgBeV9Grd7D35j+e49FSl2PsY=": {
+      "expiry": 1588509872.70365,
+      "mode": "force-https",
+      "sts_include_subdomains": false,
+      "sts_observed": 1556973872.703657
+   },
+   "fJjUrPqhktMfiTHJX3Q0pJi/P12Q72DBgzzJqjlNC4o=": {
+      "expiry": 1567860289.614465,
+      "mode": "force-https",
+      "sts_include_subdomains": true,
+      "sts_observed": 1556973889.614472
+   },
+   "nAuqgR4iEWti7SOdT3UHPl6rmZU/DeaIm38P2O2OkgA=": {
+      "expiry": 1588509887.602001,
+      "mode": "force-https",
+      "sts_include_subdomains": false,
+      "sts_observed": 1556973887.602006
+   },
+   "qaDeFdT1UTirY0OQe+c5LKw+zjx6vF/+3vFh7CgrAOY=": {
+      "expiry": 1588509916.954751,
+      "mode": "force-https",
+      "sts_include_subdomains": true,
+      "sts_observed": 1556973916.954753
+   },
+   "zej6Luvz+MG6hDhH/M4TtJImh15pI+jyqxh5s+qWAeE=": {
+      "expect_ct": {
+         "expect_ct_enforce": false,
+         "expect_ct_expiry": 1557578704.941888,
+         "expect_ct_observed": 1556973904.941888,
+         "expect_ct_report_uri": "https://report-uri.cloudflare.com/cdn-cgi/beacon/expect-ct"
+      },
+      "expiry": 0.0,
+      "mode": "default",
+      "sts_include_subdomains": false,
+      "sts_observed": 0.0
+   }
+}

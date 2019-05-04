@@ -21,8 +21,11 @@ function ModalEditList(props) {
           <Button negative onClick={props.handleClose} inverted>
             <Icon name='cancel' /> Cancel
           </Button>
-          <Button color='green' onClick={props.handleClose} inverted floated='right'>
+          <Button color='green' onClick={props.handleListEdit} inverted floated='right'>
             <Icon name='checkmark' /> Edit
+          </Button>
+          <Button negative onClick={props.handleDelete} fluid inverted>
+            <Icon name='cancel' /> Delete all list items (irreversible!!!)
           </Button>
         </Form>
       </Modal.Content>

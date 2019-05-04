@@ -7,13 +7,16 @@ import { Button, Container, Header, Grid, Segment, Image } from 'semantic-ui-rea
 function ListOfLists() {
   const [lists, setLists] = React.useState([]);
   const [error, setError] = React.useState(null);
-  const [listID, setListID] = React.useState('');
-  const [listName, setListName] = React.useState('');
-  const [listDescription, setListDescription] = React.useState('');
+  const [selectedList, setSelectedList] = React.useState({
+    id: '',
+    name: '',
+    description: ''
+  });
   const [loaded, setLoaded] = React.useState(false);
   const [modalOpen, setModalOpen] = React.useState(false);
 
   let listOfLists = {};
+
   React.useEffect(() => {
     async function createListOfLists() {
       await getLists();
@@ -38,20 +41,64 @@ function ListOfLists() {
   };
   
   function handleNameChange({target}) {
-    setListName(target.value);
-    console.log('name', listName);
+    setSelectedList({...selectedList, name: target.value});
   }
   
   function handleDescriptionChange({target}) {
-    setListDescription(target.value);
-    console.log('description', listDescription);
+    setSelectedList({...selectedList, description: target.value});
   }
   
   function handleEditButton(e, index) {
     setModalOpen(true);
-    setListID(lists[index].id);
-    setListName(lists[index].name);
-    setListDescription(lists[index].description);
+    setSelectedList({
+      id: lists[index].id,
+      name: lists[index].name,
+      description: lists[index].description
+    });
+  }
+  
+  async function handleListEdit() {
+    try {
+      const accessToken = localStorage.getItem("access_token");
+      const url = `https://api.themoviedb.org/4/list/${selectedList.id}`;
+      const getRemoteOptions = {
+        method: "PUT",
+        body: JSON.stringify({
+          "description": selectedList.description,
+          "name": selectedList.name
+        }),
+        headers: {
+          "Authorization": 'Bearer ' + accessToken,
+          'Content-Type': 'application/json;charset=utf-8'
+        }
+      };
+      await GetRemote(url, getRemoteOptions);
+      window.location.reload();
+      setModalOpen(false);
+    } catch (err) {
+      setModalOpen(false);
+      setError(err.toString());
+    }
+  }
+  
+  async function handleListEmptying() {
+    try {
+      const accessToken = localStorage.getItem("access_token");
+      const url = `https://api.themoviedb.org/4/list/${selectedList.id}/clear`;
+      const getRemoteOptions = {
+        method: "GET",
+        headers: {
+          "Authorization": 'Bearer ' + accessToken,
+          'Content-Type': 'application/json;charset=utf-8'
+        }
+      };
+      await GetRemote(url, getRemoteOptions);
+      window.location.reload();
+      setModalOpen(false);
+    } catch (err) {
+      setModalOpen(false);
+      setError(err.toString());
+    }
   }
   
   function niceTime(minutes) {
@@ -160,7 +207,20 @@ function ListOfLists() {
     <>
       {error && <div className="error">{error}</div>}
       {!error && loaded && renderLists()}
-      {!error && modalOpen && <ModalEditList open={modalOpen} listName={listName} listDescription={listDescription} handleOpen={handleModalOpen} handleClose={handleModalClose} onNameChange={handleNameChange} onDescriptionChange={handleDescriptionChange}/>}
+      {!error && 
+        modalOpen && 
+        <ModalEditList
+          open={modalOpen}
+          listName={selectedList.name}
+          listDescription={selectedList.description}
+          handleOpen={handleModalOpen}
+          handleClose={handleModalClose}
+          onNameChange={handleNameChange}
+          onDescriptionChange={handleDescriptionChange}
+          handleListEdit={handleListEdit}
+          handleDelete={handleListEmptying}
+        />
+      }
     </>
   );
 }
