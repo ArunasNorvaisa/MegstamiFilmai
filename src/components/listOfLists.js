@@ -1,14 +1,14 @@
 import React from "react";
 import GetRemote from "./getRemote";
-import ModalControlled from "./modalControlled";
+import ModalEditList from "./modalEditList";
 import NumericLabel from 'react-pretty-numbers';
 import { Button, Container, Header, Grid, Segment, Image } from 'semantic-ui-react';
 
 function ListOfLists() {
   const [lists, setLists] = React.useState([]);
   const [error, setError] = React.useState(null);
-  const [listName, setListName] = React.useState('');
   const [listID, setListID] = React.useState('');
+  const [listName, setListName] = React.useState('');
   const [listDescription, setListDescription] = React.useState('');
   const [loaded, setLoaded] = React.useState(false);
   const [modalOpen, setModalOpen] = React.useState(false);
@@ -39,10 +39,12 @@ function ListOfLists() {
   
   function handleNameChange({target}) {
     setListName(target.value);
+    console.log('name', listName);
   }
   
   function handleDescriptionChange({target}) {
     setListDescription(target.value);
+    console.log('description', listDescription);
   }
   
   function handleEditButton(e, index) {
@@ -158,7 +160,7 @@ function ListOfLists() {
     <>
       {error && <div className="error">{error}</div>}
       {!error && loaded && renderLists()}
-      {!error && modalOpen && <ModalControlled open={modalOpen} listName={listName} listDescription={listDescription} handleOpen={handleModalOpen} handleClose={handleModalClose} onNameChange={handleNameChange} onDescriptionChange={handleDescriptionChange}/>}
+      {!error && modalOpen && <ModalEditList open={modalOpen} listName={listName} listDescription={listDescription} handleOpen={handleModalOpen} handleClose={handleModalClose} onNameChange={handleNameChange} onDescriptionChange={handleDescriptionChange}/>}
     </>
   );
 }

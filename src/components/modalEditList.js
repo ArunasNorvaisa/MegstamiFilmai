@@ -1,7 +1,7 @@
 import React from "react";
 import { Button, Header, Icon, Modal, Form, Divider } from 'semantic-ui-react';
 
-function ModalControlled(props) {
+function ModalEditList(props) {
 
   return (
     <Modal
@@ -30,4 +30,4 @@ function ModalControlled(props) {
   );
 }
 
-export default ModalControlled;
+export default ModalEditList;
