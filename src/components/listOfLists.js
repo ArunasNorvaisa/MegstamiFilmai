@@ -2,7 +2,7 @@ import React from "react";
 import GetRemote from "./getRemote";
 import ModalEditList from "./modalEditList";
 import NumericLabel from 'react-pretty-numbers';
-import { Button, Container, Header, Grid, Segment, Image } from 'semantic-ui-react';
+import { Container, Header, Grid, Segment, Image, Button } from 'semantic-ui-react';
 
 function ListOfLists() {
   const [lists, setLists] = React.useState([]);
