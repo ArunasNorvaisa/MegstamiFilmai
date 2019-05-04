@@ -31,7 +31,7 @@ function ListOfLists() {
   
   const niceNumbersParams = {
     justification: 'L',
-    locale: 'en-US',
+    locales: 'en-US',
     currency: true,
     percentage: false,
     precision: 1,
