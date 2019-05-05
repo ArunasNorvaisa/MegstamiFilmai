@@ -1,4 +1,5 @@
 import React from 'react';
+import NumericLabel from "react-pretty-numbers";
 import {
   Container,
   Header,
@@ -19,7 +20,7 @@ function List({ match }) {
   const [loaded, setLoaded] = React.useState(false);
   const [modalOpen, setModalOpen] = React.useState(false);
 
-  function renderList() {
+/*   function renderList() {
     return (
       <Container textAlign="center">
         <Segment>
@@ -90,7 +91,7 @@ function List({ match }) {
       </Container>
     );
   }
-  return <div>{match.params.id}</div>
+  return <div>{match.params.id}</div> */
 }
 
 export default List;
