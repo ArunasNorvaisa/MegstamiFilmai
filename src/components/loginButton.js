@@ -1,15 +1,15 @@
-import React, { useState } from 'react';
+import React from 'react';
 import GetRemote from './getRemote';
-import { Button, Container, Header, Grid } from 'semantic-ui-react'
+import { Button, Container, Header, Grid } from 'semantic-ui-react';
 
 function LoginButton() {
-  const [error, setError] = useState('');
+  const [error, setError] = React.useState('');
 
   async function getRequestToken() {
     try {
       const url = 'https://api.themoviedb.org/4/auth/request_token';
       const getRemoteOptions = {
-        body: JSON.stringify({ 'redirect_to': 'http://localhost:3000/#tmdb-callback' })
+        body: JSON.stringify({ 'redirect_to': 'http://localhost:3000/tmdb-callback' })
       };
       const content = await GetRemote(url, getRemoteOptions);
       const requestToken = content.request_token;

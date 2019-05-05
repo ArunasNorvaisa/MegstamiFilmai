@@ -28,7 +28,7 @@ function ListOfLists() {
     }
     createListOfLists();
   }, [listOfLists.results, lists]);
-  
+
   const niceNumbersParams = {
     justification: 'L',
     locales: 'en-US',
@@ -39,15 +39,15 @@ function ListOfLists() {
     shortFormat: true,
     title: true
   };
-  
+
   function handleNameChange({target}) {
     setSelectedList({...selectedList, name: target.value});
   }
-  
+
   function handleDescriptionChange({target}) {
     setSelectedList({...selectedList, description: target.value});
   }
-  
+
   function handleEditButton(e, index) {
     setModalOpen(true);
     setSelectedList({
@@ -56,7 +56,7 @@ function ListOfLists() {
       description: lists[index].description
     });
   }
-  
+
   async function handleListEdit() {
     try {
       const accessToken = localStorage.getItem("access_token");
@@ -80,7 +80,7 @@ function ListOfLists() {
       setError(err.toString());
     }
   }
-  
+
   async function handleListEmptying() {
     try {
       const accessToken = localStorage.getItem("access_token");
@@ -100,7 +100,7 @@ function ListOfLists() {
       setError(err.toString());
     }
   }
-  
+
   function niceTime(minutes) {
     const hours = ~~(minutes / 60);
     minutes = minutes % 60;
@@ -109,7 +109,7 @@ function ListOfLists() {
     }
     return `${hours}h:${minutes}m`;
   }
-  
+
   function handleModalOpen() {
     setModalOpen(true);
   }
@@ -130,7 +130,7 @@ function ListOfLists() {
       setError(err.toString());
     }
   }
-  
+
   function renderLists() {
     return (
       <Container textAlign="center">
@@ -149,7 +149,6 @@ function ListOfLists() {
               divided
               textAlign="center"
               key={item.id}
-              id={item.id}
               className="m-03"
             >
               <Grid.Column width={4}>
@@ -207,8 +206,8 @@ function ListOfLists() {
     <>
       {error && <div className="error">{error}</div>}
       {!error && loaded && renderLists()}
-      {!error && 
-        modalOpen && 
+      {!error &&
+        modalOpen &&
         <ModalEditList
           open={modalOpen}
           listName={selectedList.name}

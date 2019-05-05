@@ -7,25 +7,43 @@ function ModalEditList(props) {
     <Modal
       open={props.open}
       onClose={props.handleClose}
-      size='large'
+      size="tiny"
       closeIcon
     >
-      <Header as='h3' icon='edit outline' content='Edit this list' />
+      <Header
+        as="h3"
+        icon="edit outline"
+        content={`Edit list: ${props.listName}`}
+      />
       <Modal.Content>
-        <Form size='massive' key='massive'>
-          <label as='h3'>List name:</label>
-            <input defaultValue={props.listName} onChange={props.onNameChange}/>
-          <label as='h3'>List description:</label>
-            <input defaultValue={props.listDescription} onChange={props.onDescriptionChange}/>
-          <Divider hidden/>
-          <Button negative onClick={props.handleClose} inverted>
-            <Icon name='cancel' /> Cancel
+        <Form size="massive" key="massive">
+          <label as="h3">List name:</label>
+          <input
+            defaultValue={props.listName}
+            onChange={props.onNameChange}
+          />
+          <Divider hidden />
+          <label as="h3">List description:</label>
+          <input
+            defaultValue={props.listDescription}
+            onChange={props.onDescriptionChange}
+          />
+          <Divider hidden />
+          <Button color="green" onClick={props.handleListEdit} fluid>
+            <Icon name="checkmark" /> Edit
           </Button>
-          <Button color='green' onClick={props.handleListEdit} inverted floated='right'>
-            <Icon name='checkmark' /> Edit
+          <Divider hidden />
+          <Button color='red' inverted onClick={props.handleClose} fluid>
+            <Icon name="cancel" /> Cancel
           </Button>
-          <Button negative onClick={props.handleDelete} fluid inverted>
-            <Icon name='cancel' /> Delete all list items (irreversible!!!)
+          <Button
+            negative
+            onClick={props.handleDelete}
+            fluid
+            inverted
+            className="mt-06"
+          >
+            <Icon name="cancel" /> Delete all list items (irreversible!!!)
           </Button>
         </Form>
       </Modal.Content>
