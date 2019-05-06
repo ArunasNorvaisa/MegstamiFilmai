@@ -2,24 +2,36 @@ import React from 'react';
 import { Loader } from "semantic-ui-react";
 import GetRemote from './getRemote';
 import MovieItem from './movieItem';
-import { Container, Header, Segment, Form } from "semantic-ui-react";
+import { Container, Header, Segment, Form, Pagination } from "semantic-ui-react";
 
 function MovieList({ match }) {
   const [list, setList] = React.useState({});
   const [error, setError] = React.useState(null);
   const [loaded, setLoaded] = React.useState(false);
   const [sortBy, setSortBy] = React.useState('release_date.desc');
+  const [pagination, setPagination] = React.useState ({
+    activePage: 1,
+    boundaryRange: 1,
+    siblingRange: 1,
+    showEllipsis: true,
+    showFirstAndLastNav: true,
+    showPreviousAndNextNav: true,
+    totalPages: 32
+  });
   React.useEffect(() => {
     init();
   }, [sortBy]);
   
+  const itemsPerPage = 2;
+  let listOfMovies = {};
+  
   async function init() {
     await getMovies();
     setList(listOfMovies);
+    const totalPages = Math.ceil(listOfMovies.results.length / itemsPerPage);
+    setPagination({...pagination, totalPages});
     setLoaded(true);
-  }
-  
-  let listOfMovies = {};
+  }  
   
   async function getMovies() {
     try {
@@ -33,6 +45,10 @@ function MovieList({ match }) {
     } catch (err) {
       setError(err.toString());
     }
+  }
+  
+  function handlePaginationChange(e, { activePage }) {
+    setPagination({ ...pagination, activePage });
   }
   
   const sortOptions = [
@@ -49,6 +65,16 @@ function MovieList({ match }) {
   }
 
   function renderList() {
+    const {
+      activePage,
+      boundaryRange,
+      siblingRange,
+      showEllipsis,
+      showFirstAndLastNav,
+      showPreviousAndNextNav,
+      totalPages
+    } = pagination;
+    const startIndex = (activePage - 1) * itemsPerPage;
     return (
       <Container textAlign="center">
         <Segment>
@@ -64,7 +90,7 @@ function MovieList({ match }) {
             </Form>
           </Header>
         </Segment>
-        {list.results.map((item, index) => (
+        {list.results.slice(startIndex, startIndex + itemsPerPage).map((item, index) => (
           <MovieItem
             key={item.id}
             id={item.id}
@@ -75,6 +101,20 @@ function MovieList({ match }) {
             voteAverage={item.vote_average}
           />
         ))}
+        <Pagination
+          className='mb-06'
+          activePage={activePage}
+          boundaryRange={boundaryRange}
+          onPageChange={handlePaginationChange}
+          size='small'
+          siblingRange={siblingRange}
+          totalPages={totalPages}
+          ellipsisItem={showEllipsis ? undefined : null}
+          firstItem={showFirstAndLastNav ? undefined : null}
+          lastItem={showFirstAndLastNav ? undefined : null}
+          prevItem={showPreviousAndNextNav ? undefined : null}
+          nextItem={showPreviousAndNextNav ? undefined : null}
+        />
       </Container>
     );
   }
