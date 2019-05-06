@@ -1,28 +1,24 @@
 import React from 'react';
-import { Loader } from "semantic-ui-react";
 import GetRemote from './getRemote';
 import MovieItem from './movieItem';
-import { Container, Header, Segment, Form, Pagination } from "semantic-ui-react";
+import { Container, Header, Segment, Form, Pagination, Loader } from "semantic-ui-react";
 
 function MovieList({ match }) {
   const [list, setList] = React.useState({});
   const [error, setError] = React.useState(null);
   const [loaded, setLoaded] = React.useState(false);
   const [sortBy, setSortBy] = React.useState('release_date.desc');
+  const [itemsPerPage, setItemsPerPage] = React.useState(2);
   const [pagination, setPagination] = React.useState ({
     activePage: 1,
     boundaryRange: 1,
     siblingRange: 1,
-    showEllipsis: true,
-    showFirstAndLastNav: true,
-    showPreviousAndNextNav: true,
-    totalPages: 32
+    totalPages: null
   });
   React.useEffect(() => {
     init();
-  }, [sortBy]);
+  }, [sortBy, itemsPerPage]);
   
-  const itemsPerPage = 2;
   let listOfMovies = {};
   
   async function init() {
@@ -60,8 +56,24 @@ function MovieList({ match }) {
     { key: '6', text: 'Title DESC', value: 'title.desc' }
   ];
   
+  const itemOptions = [
+    { key: '1', text: '  1', value: 1 },
+    { key: '2', text: '  2', value: 2 },
+    { key: '3', text: '  3', value: 3 },
+    { key: '4', text: '  4', value: 4 },
+    { key: '5', text: '  5', value: 5 },
+    { key: '6', text: '  6', value: 6 },
+    { key: '7', text: '  7', value: 7 },
+    { key: '8', text: '  8', value: 8 },
+    { key: '9', text: '  9', value: 9 }
+  ];
+  
   function handleSortByChange(e, { value }) {
     setSortBy(value);
+  }
+  
+  function handleItemNumberChange(e, { value }) {
+    setItemsPerPage(value);
   }
 
   function renderList() {
@@ -69,28 +81,42 @@ function MovieList({ match }) {
       activePage,
       boundaryRange,
       siblingRange,
-      showEllipsis,
-      showFirstAndLastNav,
-      showPreviousAndNextNav,
       totalPages
     } = pagination;
     const startIndex = (activePage - 1) * itemsPerPage;
+    const endIndex = startIndex + itemsPerPage;
     return (
       <Container textAlign="center">
         <Segment>
           <Header as="h2" textAlign="center">
             {list.name}
-            <Form size='tiny' key='large'>
-              <Form.Select
-                label='Sort By: '
-                options={sortOptions}
-                placeholder='Sort By:'
-                onChange={handleSortByChange}
-              />
+            <Form size='large' key='mini'>
+              <Form.Group widths='equal'>
+                <Form.Select
+                  label='Sort By: '
+                  options={sortOptions}
+                  placeholder='Sort By:'
+                  onChange={handleSortByChange}
+                />
+                <Form.Select
+                  label='Items per page: '
+                  options={itemOptions}
+                  placeholder='#of items'
+                  onChange={handleItemNumberChange}
+                />
+              </Form.Group>
             </Form>
+            <Pagination
+              activePage={activePage}
+              boundaryRange={boundaryRange}
+              onPageChange={handlePaginationChange}
+              size='tiny'
+              siblingRange={siblingRange}
+              totalPages={totalPages}
+            />
           </Header>
         </Segment>
-        {list.results.slice(startIndex, startIndex + itemsPerPage).map((item, index) => (
+        {list.results.slice(startIndex, endIndex).map((item, index) => (
           <MovieItem
             key={item.id}
             id={item.id}
@@ -101,20 +127,6 @@ function MovieList({ match }) {
             voteAverage={item.vote_average}
           />
         ))}
-        <Pagination
-          className='mb-06'
-          activePage={activePage}
-          boundaryRange={boundaryRange}
-          onPageChange={handlePaginationChange}
-          size='small'
-          siblingRange={siblingRange}
-          totalPages={totalPages}
-          ellipsisItem={showEllipsis ? undefined : null}
-          firstItem={showFirstAndLastNav ? undefined : null}
-          lastItem={showFirstAndLastNav ? undefined : null}
-          prevItem={showPreviousAndNextNav ? undefined : null}
-          nextItem={showPreviousAndNextNav ? undefined : null}
-        />
       </Container>
     );
   }
