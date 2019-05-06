@@ -1,8 +1,8 @@
 import React from "react";
 import GetRemote from "./getRemote";
 import ModalEditList from "./modalEditList";
-import NumericLabel from 'react-pretty-numbers';
-import { Container, Header, Grid, Segment, Image, Button } from 'semantic-ui-react';
+import MovieListItem from "./movieListItem";
+import { Container, Segment, Header } from 'semantic-ui-react';
 
 function ListOfLists() {
   const [lists, setLists] = React.useState([]);
@@ -28,17 +28,6 @@ function ListOfLists() {
     }
     createListOfLists();
   }, [listOfLists.results, lists]);
-
-  const niceNumbersParams = {
-    justification: 'L',
-    locales: 'en-US',
-    currency: true,
-    percentage: false,
-    precision: 1,
-    commafy: false,
-    shortFormat: true,
-    title: true
-  };
 
   function handleNameChange({target}) {
     setSelectedList({...selectedList, name: target.value});
@@ -101,15 +90,6 @@ function ListOfLists() {
     }
   }
 
-  function niceTime(minutes) {
-    const hours = ~~(minutes / 60);
-    minutes = minutes % 60;
-    if(minutes < 10) {
-      minutes = '0' + minutes;
-    }
-    return `${hours}h:${minutes}m`;
-  }
-
   function handleModalOpen() {
     setModalOpen(true);
   }
@@ -140,63 +120,19 @@ function ListOfLists() {
           </Header>
         </Segment>
         {lists.map((item, index)=> (
-          <Segment key={item.id}>
-            <Grid
-              relaxed
-              stackable
-              centered
-              columns={2}
-              divided
-              textAlign="center"
-              key={item.id}
-              className="m-03"
-            >
-              <Grid.Column width={4}>
-                <Grid.Row>
-                  <Image
-                    src={`https://image.tmdb.org/t/p/w1280${item.backdrop_path}`}
-                    alt={item.name}
-                    rounded
-                  />
-                </Grid.Row>
-                <Grid.Row>
-                  <Button
-                    color="green"
-                    fluid
-                    compact
-                    className="mt-06"
-                    onClick={e => handleEditButton(e, index)}
-                  >
-                    Edit
-                  </Button>
-                </Grid.Row>
-              </Grid.Column>
-              <Grid.Column
-                width={12}
-                className="p-13"
-                verticalAlign='middle'
-                stretched
-              >
-                <Grid.Row>
-                  <Header as='h1'>{item.name}</Header>
-                </Grid.Row>
-                <Grid.Row>
-                  <Header as='h2'>{item.description}</Header>
-                </Grid.Row>
-                <Grid.Row>
-                  <Header as='h3'>
-                    Number of items: {item.number_of_items},
-                    Average rating: {item.average_rating.toFixed(2)},
-                    Revenue:
-                      <NumericLabel params={niceNumbersParams}>
-                        {item.revenue}
-                      </NumericLabel>,
-                    Runtime: {niceTime(item.runtime)}
-                  </Header>
-                </Grid.Row>
-              </Grid.Column>
-            </Grid>
-          </Segment>
+          <MovieListItem
+            key={item.id}
+            i={index}
+            id={item.id}
+            backdropPath={item.backdrop_path}
+            name={item.name}
+            description={item.description}
+            numberOfItems={item.number_of_items}
+            averageRating={item.average_rating}
+            revenue={item.revenue}
+            runtime={item.runtime}
+            handleEditButton={handleEditButton}
+          />
         ))}
       </Container>
     );
