@@ -6,23 +6,18 @@ import {
   Grid,
   Segment,
   Image,
-  Button
+  Button,
+  Form
 } from "semantic-ui-react";
 
 function MovieList({ match }) {
   const [list, setList] = React.useState({});
   const [error, setError] = React.useState(null);
-  const [selectedMovie, setSelectedMovie] = React.useState({
-    id: "",
-    name: "",
-    comment: ""
-  });
   const [loaded, setLoaded] = React.useState(false);
-  const [sortBy, setSortBy] = React.useState('release_date.desc');
-  const [modalOpen, setModalOpen] = React.useState(false);
+  const [sortBy, setSortBy] = React.useState('release_date.asc');
   React.useEffect(() => {
     init();
-  }, []);  
+  }, [sortBy]);
   
   async function init() {
     await getMovies();
@@ -37,15 +32,27 @@ function MovieList({ match }) {
     try {
       const listID = match.params.id;
       const apiKey = "7097e5fdd0d1d27b444e17914e22898a";
-      const url = `https://api.themoviedb.org/4/list/${listID}?&api_key=${apiKey}`;
+      const url = `https://api.themoviedb.org/4/list/${listID}?sort_by=${sortBy}&api_key=${apiKey}`;
       const getRemoteOptions = {
-        method: "GET",
-        sort_by: sortBy
+        method: "GET"
       };
       listOfMovies = await GetRemote(url, getRemoteOptions);
     } catch (err) {
       setError(err.toString());
     }
+  }
+  
+  const sortOptions = [
+    { key: '1', text: 'Release Date ASC', value: 'release_date.asc' },
+    { key: '2', text: 'Release Date DESC', value: 'release_date.desc' },
+    { key: '3', text: 'Vote Average ASC', value: 'vote_average.asc' },
+    { key: '4', text: 'Vote Average DESC', value: 'vote_average.desc' },
+    { key: '5', text: 'Title ASC', value: 'title.asc' },
+    { key: '6', text: 'Title DESC', value: 'title.desc' }
+  ];
+  
+  function handleSortByChange(e, { value }) {
+    setSortBy({ value });
   }
 
   function renderList() {
@@ -54,6 +61,14 @@ function MovieList({ match }) {
         <Segment>
           <Header as="h2" textAlign="center">
             {list.name}
+            <Form size='tiny' key='large'>
+              <Form.Select
+                label='Sort By: '
+                options={sortOptions}
+                placeholder='Sort By:'
+                onChange={handleSortByChange}
+              />
+            </Form>
           </Header>
         </Segment>
         {list.results.map((item, index) => (
@@ -104,9 +119,8 @@ function MovieList({ match }) {
                 </Grid.Row>
                 <Grid.Row>
                   <Header as="h2">
-                    Rating: {item.vote_average},
-                    Release date: {item.release_date},
-                    Popularity: {item.popularity}
+                    Release Date: {item.release_date},
+                    Rating: {item.vote_average}
                   </Header>
                 </Grid.Row>
               </Grid.Column>
