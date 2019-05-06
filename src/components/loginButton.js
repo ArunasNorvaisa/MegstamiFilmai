@@ -9,7 +9,7 @@ function LoginButton() {
     try {
       const url = 'https://api.themoviedb.org/4/auth/request_token';
       const getRemoteOptions = {
-        body: JSON.stringify({ 'redirect_to': 'https://megstamifilmai.heroku.com/tmdb-callback' })
+        body: JSON.stringify({ 'redirect_to': 'http://megstamifilmai.heroku.com/tmdb-callback' })
       };
       const content = await GetRemote(url, getRemoteOptions);
       const requestToken = content.request_token;
