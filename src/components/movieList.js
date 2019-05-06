@@ -1,27 +1,20 @@
 import React from 'react';
+import { Loader } from "semantic-ui-react";
 import GetRemote from './getRemote';
-import {
-  Container,
-  Header,
-  Grid,
-  Segment,
-  Image,
-  Button,
-  Form
-} from "semantic-ui-react";
+import MovieItem from './movieItem';
+import { Container, Header, Segment, Form } from "semantic-ui-react";
 
 function MovieList({ match }) {
   const [list, setList] = React.useState({});
   const [error, setError] = React.useState(null);
   const [loaded, setLoaded] = React.useState(false);
-  const [sortBy, setSortBy] = React.useState('release_date.asc');
+  const [sortBy, setSortBy] = React.useState('release_date.desc');
   React.useEffect(() => {
     init();
   }, [sortBy]);
   
   async function init() {
     await getMovies();
-    console.log('listOfMovies', listOfMovies);
     setList(listOfMovies);
     setLoaded(true);
   }
@@ -52,7 +45,7 @@ function MovieList({ match }) {
   ];
   
   function handleSortByChange(e, { value }) {
-    setSortBy({ value });
+    setSortBy(value);
   }
 
   function renderList() {
@@ -72,66 +65,25 @@ function MovieList({ match }) {
           </Header>
         </Segment>
         {list.results.map((item, index) => (
-          <Segment key={item.id}>
-            <Grid
-              relaxed
-              stackable
-              centered
-              columns={2}
-              divided
-              textAlign="center"
-              key={item.id}
-              className="m-03"
-            >
-              <Grid.Column width={4}>
-                <Grid.Row>
-                  <Image
-                    src={`https://image.tmdb.org/t/p/w1280${
-                      item.poster_path
-                    }`}
-                    alt={item.title}
-                    rounded
-                  />
-                </Grid.Row>
-                <Grid.Row>
-                  <Button
-                    color="green"
-                    fluid
-                    compact
-                    className="mt-06"
-                    //onClick={e => handleEditButton(e, index)}
-                  >
-                    Edit
-                  </Button>
-                </Grid.Row>
-              </Grid.Column>
-              <Grid.Column
-                width={12}
-                className="p-13"
-                verticalAlign="middle"
-                stretched
-              >
-                <Grid.Row>
-                  <Header as="h1">{item.title}</Header>
-                </Grid.Row>
-                <Grid.Row>
-                  <Header as="h4">{item.overview}</Header>
-                </Grid.Row>
-                <Grid.Row>
-                  <Header as="h2">
-                    Release Date: {item.release_date},
-                    Rating: {item.vote_average}
-                  </Header>
-                </Grid.Row>
-              </Grid.Column>
-            </Grid>
-          </Segment>
+          <MovieItem
+            key={item.id}
+            id={item.id}
+            posterPath={item.poster_path}
+            title={item.title}
+            overview={item.overview}
+            releaseDate={item.release_date}
+            voteAverage={item.vote_average}
+          />
         ))}
       </Container>
     );
   }
   return <>
+      {error && <div className="error">{error}</div>}
       {!error && loaded && renderList()}
+      {!error && !loaded && (
+        <Loader active inline="centered" size="huge" />
+      )}
     </>;
 }
 
