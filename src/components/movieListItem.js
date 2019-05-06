@@ -59,13 +59,13 @@ function MovieListItem(props) {
             </Button>
           </Grid.Row>
         </Grid.Column>
-        <Link to={`/list/${props.id}`}>
-          <Grid.Column
-            width={12}
-            className="p-13"
-            verticalAlign='middle'
-            stretched
-          >
+        <Grid.Column
+          width={12}
+          className="p-13"
+          verticalAlign='middle'
+          stretched
+        >
+          <Link to={`/list/${props.id}`}>
             <Grid.Row>
                 <Header as='h1'>{props.name}</Header>
             </Grid.Row>
@@ -83,8 +83,8 @@ function MovieListItem(props) {
                 Runtime: {niceTime(props.runtime)}
               </Header>
             </Grid.Row>
-          </Grid.Column>
-        </Link>
+          </Link>
+        </Grid.Column>
       </Grid>
     </Segment>    
   </>

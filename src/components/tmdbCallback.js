@@ -1,6 +1,6 @@
 import React from 'react';
 import GetRemote from "./getRemote";
-import { Redirect, Route } from "react-router-dom";
+import { Redirect } from "react-router-dom";
 import { Loader } from "semantic-ui-react";
 
 function TmdbCallback() {

@@ -1,5 +1,5 @@
 import React from 'react';
-import NumericLabel from "react-pretty-numbers";
+import GetRemote from './getRemote';
 import {
   Container,
   Header,
@@ -18,17 +18,45 @@ function MovieList({ match }) {
     comment: ""
   });
   const [loaded, setLoaded] = React.useState(false);
+  const [sortBy, setSortBy] = React.useState('release_date.desc');
   const [modalOpen, setModalOpen] = React.useState(false);
+  React.useEffect(() => {
+    init();
+  }, []);  
+  
+  async function init() {
+    await getMovies();
+    console.log('listOfMovies', listOfMovies);
+    setList(listOfMovies);
+    setLoaded(true);
+  }
+  
+  let listOfMovies = {};
+  
+  async function getMovies() {
+    try {
+      const listID = match.params.id;
+      const apiKey = "7097e5fdd0d1d27b444e17914e22898a";
+      const url = `https://api.themoviedb.org/4/list/${listID}?&api_key=${apiKey}`;
+      const getRemoteOptions = {
+        method: "GET",
+        sort_by: sortBy
+      };
+      listOfMovies = await GetRemote(url, getRemoteOptions);
+    } catch (err) {
+      setError(err.toString());
+    }
+  }
 
-/*   function renderList() {
+  function renderList() {
     return (
       <Container textAlign="center">
         <Segment>
           <Header as="h2" textAlign="center">
-            {list.name}:
+            {list.name}
           </Header>
         </Segment>
-        {lists.map((item, index) => (
+        {list.results.map((item, index) => (
           <Segment key={item.id}>
             <Grid
               relaxed
@@ -44,9 +72,9 @@ function MovieList({ match }) {
                 <Grid.Row>
                   <Image
                     src={`https://image.tmdb.org/t/p/w1280${
-                      item.backdrop_path
+                      item.poster_path
                     }`}
-                    alt={item.name}
+                    alt={item.title}
                     rounded
                   />
                 </Grid.Row>
@@ -56,7 +84,7 @@ function MovieList({ match }) {
                     fluid
                     compact
                     className="mt-06"
-                    onClick={e => handleEditButton(e, index)}
+                    //onClick={e => handleEditButton(e, index)}
                   >
                     Edit
                   </Button>
@@ -69,16 +97,16 @@ function MovieList({ match }) {
                 stretched
               >
                 <Grid.Row>
-                  <Header as="h1">{item.name}</Header>
+                  <Header as="h1">{item.title}</Header>
                 </Grid.Row>
                 <Grid.Row>
-                  <Header as="h2">{item.description}</Header>
+                  <Header as="h4">{item.overview}</Header>
                 </Grid.Row>
                 <Grid.Row>
-                  <Header as="h3">
-                    Number of items: {item.number_of_items},
-                    Average rating: {item.average_rating.toFixed(2)},
-                    Runtime: {niceTime(item.runtime)}
+                  <Header as="h2">
+                    Rating: {item.vote_average},
+                    Release date: {item.release_date},
+                    Popularity: {item.popularity}
                   </Header>
                 </Grid.Row>
               </Grid.Column>
@@ -87,8 +115,10 @@ function MovieList({ match }) {
         ))}
       </Container>
     );
-  }*/
-  return <div>{match.params.id}</div>
+  }
+  return <>
+      {!error && loaded && renderList()}
+    </>;
 }
 
 export default MovieList;
