@@ -1,5 +1,6 @@
 import React from "react";
 import NumericLabel from 'react-pretty-numbers';
+import { Link } from "react-router-dom";
 import { Header, Grid, Segment, Image, Button } from 'semantic-ui-react';
 
 function MovieListItem(props) {
@@ -38,11 +39,13 @@ function MovieListItem(props) {
       >
         <Grid.Column width={4}>
           <Grid.Row>
-            <Image
-              src={`https://image.tmdb.org/t/p/w1280${props.backdropPath}`}
-              alt={props.name}
-              rounded
-            />
+            <Link to={`/list/${props.id}`}>
+              <Image
+                src={`https://image.tmdb.org/t/p/w1280${props.backdropPath}`}
+                alt={props.name}
+                rounded
+              />
+            </Link>
           </Grid.Row>
           <Grid.Row>
             <Button
@@ -56,30 +59,32 @@ function MovieListItem(props) {
             </Button>
           </Grid.Row>
         </Grid.Column>
-        <Grid.Column
-          width={12}
-          className="p-13"
-          verticalAlign='middle'
-          stretched
-        >
-          <Grid.Row>
-            <Header as='h1'>{props.name}</Header>
-          </Grid.Row>
-          <Grid.Row>
-            <Header as='h2'>{props.description}</Header>
-          </Grid.Row>
-          <Grid.Row>
-            <Header as='h3'>
-              Number of items: {props.numberOfItems},
-              Average rating: {props.averageRating.toFixed(2)},
-              Revenue:
-                <NumericLabel params={niceNumbersParams}>
-                  {props.revenue}
-                </NumericLabel>,
-              Runtime: {niceTime(props.runtime)}
-            </Header>
-          </Grid.Row>
-        </Grid.Column>
+        <Link to={`/list/${props.id}`}>
+          <Grid.Column
+            width={12}
+            className="p-13"
+            verticalAlign='middle'
+            stretched
+          >
+            <Grid.Row>
+                <Header as='h1'>{props.name}</Header>
+            </Grid.Row>
+            <Grid.Row>
+              <Header as='h2'>{props.description}</Header>
+            </Grid.Row>
+            <Grid.Row>
+              <Header as='h3'>
+                Number of items: {props.numberOfItems},
+                Average rating: {props.averageRating.toFixed(2)},
+                Revenue:
+                  <NumericLabel params={niceNumbersParams}>
+                    {props.revenue}
+                  </NumericLabel>,
+                Runtime: {niceTime(props.runtime)}
+              </Header>
+            </Grid.Row>
+          </Grid.Column>
+        </Link>
       </Grid>
     </Segment>    
   </>

@@ -11,8 +11,8 @@ function TmdbCallback() {
   }, []);
 
   function init() {
-      setAppStatus("Loading");
-      getAccountID();
+    setAppStatus("Loading");
+    getAccountID();
   }
 
     async function getAccountID() {
@@ -29,7 +29,6 @@ function TmdbCallback() {
         //https://stackoverflow.com/questions/1397329/
         window.history.replaceState(null, null, " ");
         setAppStatus("Redirect");
-        console.log("is getaccountid");
       } catch (err) {
         setError(err.toString());
       }

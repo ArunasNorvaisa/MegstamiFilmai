@@ -9,13 +9,13 @@ import {
   Button
 } from "semantic-ui-react";
 
-function List({ match }) {
-  const [lists, setLists] = React.useState([]);
+function MovieList({ match }) {
+  const [list, setList] = React.useState({});
   const [error, setError] = React.useState(null);
-  const [selectedList, setSelectedList] = React.useState({
+  const [selectedMovie, setSelectedMovie] = React.useState({
     id: "",
     name: "",
-    description: ""
+    comment: ""
   });
   const [loaded, setLoaded] = React.useState(false);
   const [modalOpen, setModalOpen] = React.useState(false);
@@ -25,7 +25,7 @@ function List({ match }) {
       <Container textAlign="center">
         <Segment>
           <Header as="h2" textAlign="center">
-            This user has following public lists:
+            {list.name}:
           </Header>
         </Segment>
         {lists.map((item, index) => (
@@ -76,12 +76,9 @@ function List({ match }) {
                 </Grid.Row>
                 <Grid.Row>
                   <Header as="h3">
-                    Number of items: {item.number_of_items}, Average
-                    rating: {item.average_rating.toFixed(2)}, Revenue:
-                    <NumericLabel params={niceNumbersParams}>
-                      {item.revenue}
-                    </NumericLabel>
-                    , Runtime: {niceTime(item.runtime)}
+                    Number of items: {item.number_of_items},
+                    Average rating: {item.average_rating.toFixed(2)},
+                    Runtime: {niceTime(item.runtime)}
                   </Header>
                 </Grid.Row>
               </Grid.Column>
@@ -90,8 +87,8 @@ function List({ match }) {
         ))}
       </Container>
     );
-  }
-  return <div>{match.params.id}</div> */
+  }*/
+  return <div>{match.params.id}</div>
 }
 
-export default List;
+export default MovieList;
