@@ -74,6 +74,7 @@ function MovieList({ match }) {
   
   function handleItemNumberChange(e, { value }) {
     setItemsPerPage(value);
+    setPagination({ ...pagination, activePage: 1 });
   }
 
   function renderList() {
