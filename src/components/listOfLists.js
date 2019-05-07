@@ -83,9 +83,7 @@ function ListOfLists() {
       };
       await GetRemote(url, getRemoteOptions);
       window.location.reload();
-      setModalOpen(false);
     } catch (err) {
-      setModalOpen(false);
       setError(err.toString());
     }
   }

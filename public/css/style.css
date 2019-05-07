@@ -22,90 +22,12 @@ h3 {
   min-height: 100vh !important;
 }
 
-.button {
-  padding: 1rem 2rem !important;
-  font-size: 1.8rem !important;
-  border-radius: 5px !important;
-  box-sizing: border-box  !important;
-}
-
-.button:hover {
-  cursor: pointer;  
-}
-
-.button-ordinary {
-  background-color: #373737 !important;
-  color: #f4f4f4 !important;
-  border: 2px #888 solid;
-}
-
-.button-ordinary:hover {
-  background-color: #e7e7e7 !important;
-  color: #373737 !important;
-  border: 0.2rem solid #373737;
-}
-
-.button-main {
-  background-color: #34d93f !important;
-  color: #fff !important;
-  border: 2px green solid;
-}
-
-.button-main:hover {
-  background-color: #f4f4f4;
-  color: #34d93f;
-  border: 0.2rem solid #34d93f;
-}
-
 .error {
   width: 100%;
   background-color: #f00;
   color: #fff;
   font-size: 1.7rem;
   padding: 0.5rem;
-}
-
-.lists-wrapper {
-  width: 100%;
-  min-height: 100vh;
-  background-color: #e7e7e7;
-  color: #373737;
-}
-
-.list-item {
-  width: 85%;
-  height: 100%;
-  display: grid;
-  grid-template-columns: 20rem auto;
-  grid-gap: 2rem;
-  background-color: #171717;
-  color: #fff;
-  padding: 2.5rem;
-  margin: 1.5rem auto;
-  border-radius: 1rem;
-}
-
-.list-main {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-around;
-}
-
-.list-poster img {
-  width: 20rem;
-  border-radius: 1rem;
-}
-
-.list-name {
-  font-size: 3rem;
-}
-
-.list-description {
-  font-size: 2rem;
-}
-
-.list-details {
-  font-size: 1.5rem;
 }
 
 .white {
@@ -127,13 +49,5 @@ h3 {
 @media only screen and (max-width: 600px) {
   html {
     font-size: 50%;
-  }
-  
-  .list-item {
-    grid-template-columns: 1fr;
-  }
-  
-  .list-poster img {
-    width: 100%;
   }
 }

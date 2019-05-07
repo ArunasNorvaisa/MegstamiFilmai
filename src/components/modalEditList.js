@@ -16,7 +16,7 @@ function ModalEditList(props) {
         content={`Edit list: ${props.listName}`}
       />
       <Modal.Content>
-        <Form size="massive" key="massive">
+        <Form size="small" key="small">
           <label as="h3">List name:</label>
           <input
             defaultValue={props.listName}
