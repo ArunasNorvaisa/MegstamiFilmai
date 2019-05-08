@@ -99,7 +99,7 @@ function ListOfLists() {
   async function getLists() {
     try {
       const accountID = localStorage.getItem("account_id");
-      const url = `https://api.themoviedb.org/4/account/${accountID}/lists?page=1`;
+      const url = `https://api.themoviedb.org/4/account/${accountID}/lists`;
       const getRemoteOptions = {
         method: "GET"
       };

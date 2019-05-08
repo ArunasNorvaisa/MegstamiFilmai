@@ -17,9 +17,9 @@ h3 {
   font-size: 1.6rem !important;
 }
 
-.container {
+.container, #root {
   width: 97vw;
-  min-height: 100vh !important;
+  height: 1000px !important;
 }
 
 .error {

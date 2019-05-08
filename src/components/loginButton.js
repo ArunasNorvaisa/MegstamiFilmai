@@ -25,16 +25,24 @@ function LoginButton() {
   }
 
   return (
-    <Container textAlign='center'>
-      <Header as="h2">
-        {error && <div className="error">{error}</div>}
-      </Header>
-      <Grid container textAlign='center' columns={1} centered>
-        <Grid.Row>
-          <Grid.Column verticalAlign='middle'>
-            <Header as='h2'>Please login:</Header>
-            <Button animated='fade' primary onClick={authorize}>
-              <Button.Content visible>You need to login order to use App</Button.Content>
+    <Container
+      style={{ height: "100vh" }}
+    >
+      <Grid container verticalAlign="middle" style={{ height: "100%" }}>
+        {error &&
+          <Grid.Row>
+            <Header as="h3">
+              <div className="error">{error}</div>
+            </Header>
+          </Grid.Row>
+        }
+        <Grid.Row centered>
+          <Grid.Column textAlign='center'>
+            <Header as="h2">Please login:</Header>
+            <Button animated="fade" primary onClick={authorize}>
+              <Button.Content visible>
+                You need to login order to use App
+              </Button.Content>
               <Button.Content hidden>Click me!!!</Button.Content>
             </Button>
           </Grid.Column>
