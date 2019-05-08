@@ -137,18 +137,18 @@ function MovieList({ match }) {
         <Segment>
           <Header as="h2" textAlign="center">
             {list.name}
-            <Form size="large" key="mini">
+            <Form size="small" key="large">
               <Form.Group widths="equal">
                 <Form.Select
                   label="Sort By: "
                   options={sortOptions}
-                  placeholder="Sort By:"
+                  value={sortBy}
                   onChange={handleSortByChange}
                 />
                 <Form.Select
                   label="Items per page: "
                   options={itemOptions}
-                  placeholder="#of items"
+                  value={itemsPerPage}
                   onChange={handleItemNumberChange}
                 />
               </Form.Group>
