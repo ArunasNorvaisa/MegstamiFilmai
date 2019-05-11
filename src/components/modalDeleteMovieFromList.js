@@ -15,7 +15,7 @@ function ModalDeleteMovieFromList(props) {
       />
       <Modal.Content>
         <p>
-          Do you really want to to delete this movie? The action is
+          Do you really want to to delete "{props.title}" from this list? The action is
           irreversible!
         </p>
       </Modal.Content>

@@ -29,7 +29,7 @@ function MovieItem(props) {
                 fluid
                 compact
                 className="mt-06"
-                onClick={e => props.handleDeleteButton(e, props.i)}
+                onClick={e => props.handleDeleteButton(e, props.id)}
               >
                 Delete from list
               </Button>

@@ -11,7 +11,10 @@ function MovieList({ match }) {
   const [sortBy, setSortBy] = React.useState('release_date.desc');
   const [itemsPerPage, setItemsPerPage] = React.useState(10);
   const [modalOpen, setModalOpen] = React.useState(false);
-  const [selectedMovieID, setSelectedMovieID] = React.useState(null);
+  const [selectedMovie, setSelectedMovie] = React.useState({
+    id: null,
+    title: ''
+  });
   const [pagination, setPagination] = React.useState ({
     activePage: 1,
     boundaryRange: 1,
@@ -96,7 +99,7 @@ function MovieList({ match }) {
           items: [
             {
               media_type: "movie",
-              media_id: selectedMovieID
+              media_id: selectedMovie.id
             }
           ]
         })
@@ -110,9 +113,10 @@ function MovieList({ match }) {
     }
   }
 
-  function handleDeleteButton(e, index) {
+  function handleDeleteButton(e, id) {
     setModalOpen(true);
-    setSelectedMovieID(list.results[index].id);
+    const index = list.results.findIndex(item => item.id === id);
+    setSelectedMovie({id: list.results[index].id, title: list.results[index].title});
   }
 
   function handleModalOpen() {
@@ -190,6 +194,7 @@ function MovieList({ match }) {
           handleOpen={handleModalOpen}
           handleClose={handleModalClose}
           handleDelete={handleMovieDeletion}
+          title={selectedMovie.title}
         />
       )}
     </>
