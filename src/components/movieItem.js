@@ -21,6 +21,10 @@ function MovieItem(props) {
                 src={`https://image.tmdb.org/t/p/w1280${props.posterPath}`}
                 alt={props.title}
                 rounded
+                onClick={() => {
+                  window.open(`https://www.themoviedb.org/movie/${props.id}`);
+                }}
+                style={{ cursor: 'pointer' }}
               />
             </Grid.Row>
             <Grid.Row>
@@ -40,6 +44,10 @@ function MovieItem(props) {
             className="p-13"
             verticalAlign="middle"
             stretched
+            onClick={() => {
+              window.open(`https://www.themoviedb.org/movie/${props.id}`);
+            }}
+            style={{ cursor: 'pointer' }}
           >
             <Grid.Row>
               <Header as="h1">{props.title}</Header>
