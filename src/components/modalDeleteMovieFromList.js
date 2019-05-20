@@ -20,10 +20,10 @@ function ModalDeleteMovieFromList(props) {
         </p>
       </Modal.Content>
       <Modal.Actions>
-        <Button color="red" onClick={props.handleClose}>
+        <Button color="green" onClick={props.handleClose}>
           <Icon name="remove" /> No
         </Button>
-        <Button color="green" onClick={props.handleDelete}>
+        <Button color="red" inverted onClick={props.handleDelete}>
           <Icon name="checkmark" /> Yes
         </Button>
       </Modal.Actions>
