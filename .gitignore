@@ -10,8 +10,10 @@
 
 # production
 /build
+yarn.lock
 
 # misc
+/.idea
 .DS_Store
 .env
 .env.local
